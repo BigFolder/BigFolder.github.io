@@ -166,7 +166,7 @@
 
 
     </header>
-    <div class="nested-copy-line-height lh-copy serif f4 nested-links nested-img mid-gray pr4-l w-two-thirds-l"><p>A data platform I built from scratch. It loads 23,486 clothing reviews through S3 into Snowflake, models and tests them with dbt, has Claude label what each review is about, and answers questions in plain English with SQL you can check.</p>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links nested-img mid-gray pr4-l w-two-thirds-l"><p>A data platform I built from scratch. It loads 23,486 clothing reviews through S3 into Snowflake, models and tests them with dbt, has Claude label what each review is about, and answers questions in plain English, with the SQL or the customer reviews behind every answer.</p>
 <figure>
     <img src="https://bigfolder.github.io/images/data-stack-chatbot.png" alt="The chatbot answers what unhappy customers complain about, and shows the SQL and the rows behind the answer"/>
 </figure>
@@ -177,7 +177,11 @@
 <li><strong>Modeling:</strong> dbt cleans the reviews and builds tested summary tables.</li>
 <li><strong>AI labels:</strong> Claude read all 22,641 reviews that have text, and labeled the sentiment, main topic and sizing complaints of all but four. It cost $1.60, and the full run took 16 minutes.</li>
 <li><strong>Chatbot:</strong> you ask a question, Claude writes the SQL, and Snowflake runs it with a login that can only read. Every answer shows its SQL and its cost.</li>
+<li><strong>Review search (RAG):</strong> for what customers say about something no column covers, such as itchy wool, the chatbot finds the 10 reviews closest in meaning and answers from those, with quotes and review numbers. A small, free model on my own computer makes the reviews searchable, and Snowflake stores and compares them.</li>
 </ul>
+<figure>
+    <img src="https://bigfolder.github.io/images/data-stack-review-search.png" alt="The chatbot answers what customers say about itchy sweaters with quotes and review numbers, and shows the search it ran"/>
+</figure>
 <h2>What the data showed</h2>
 <ul>
 <li>Fit is the main topic of 53% of 1 and 2-star reviews, and quality of 29%.</li>
@@ -187,7 +191,8 @@
     <img src="https://bigfolder.github.io/images/data-stack-prefect.png" alt="A completed run in Prefect: upload to S3, copy into Snowflake, check the row count, then the dbt models and tests"/>
 </figure>
 <h2>Checking the AI</h2>
-<p>I did not want to take the AI&rsquo;s word for it. The labels were scored on 50 reviews that were not used to improve the instructions: 49 had the right topic, and 47 the right sizing complaint. The right answers were written by a stronger AI model and not by a person, so they are a second opinion. The chatbot got 13 of 13 test questions right, checked against separately written SQL, at about a tenth of a cent each.</p>
+<p>I did not want to take the AI&rsquo;s word for it. The labels were scored on 50 reviews that were not used to improve the instructions: 49 had the right topic, and 47 the right sizing complaint. The right answers were written by a stronger AI model and not by a person, so they are a second opinion. The chatbot got 16 of 16 test questions right, at about a tenth of a cent each. Ten were checked against separately written SQL, three needed the review search, and three asked for something it cannot do and should say so.</p>
+<p>I also compared the review search with a plain keyword search, on eight searches worded differently from how customers say it. Search by meaning returned 51 results on the subject out of 80, and keywords 19. It finds examples, not totals: 10 reviews cannot show how common a complaint is.</p>
 <p>I built this with the help of Claude Code. The repository includes the agents I use with it.</p>
 <p><a href="https://github.com/BigFolder/Data-Engineer-E2E-Stack-AI-Integrated">Github Link to view the code, with more screenshots and results</a></p>
 <ul class="pa0">

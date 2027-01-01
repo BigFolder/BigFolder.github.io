@@ -13,7 +13,7 @@
       <pubDate>Fri, 01 Jan 2027 00:30:00 -0500</pubDate>
       
       <guid>https://bigfolder.github.io/post/project-5/</guid>
-      <description>A data platform I built from scratch. It loads 23,486 clothing reviews through S3 into Snowflake, models and tests them with dbt, has Claude label what each review is about, and answers questions in plain English with SQL you can check.</description>
+      <description>A data platform I built from scratch. It loads 23,486 clothing reviews through S3 into Snowflake, models and tests them with dbt, has Claude label what each review is about, and answers questions in plain English, with the SQL or the customer reviews behind every answer.</description>
     </item>
     
     <item>
