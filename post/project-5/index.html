@@ -193,7 +193,18 @@
 <h2>Checking the AI</h2>
 <p>I did not want to take the AI&rsquo;s word for it. The labels were scored on 50 reviews that were not used to improve the instructions: 49 had the right topic, and 47 the right sizing complaint. The right answers were written by a stronger AI model and not by a person, so they are a second opinion. The chatbot got 16 of 16 test questions right, at about a tenth of a cent each. Ten were checked against separately written SQL, three needed the review search, and three asked for something it cannot do and should say so.</p>
 <p>I also compared the review search with a plain keyword search, on eight searches worded differently from how customers say it. Search by meaning returned 51 results on the subject out of 80, and keywords 19. It finds examples, not totals: 10 reviews cannot show how common a complaint is.</p>
-<p>I built this with the help of Claude Code. The repository includes the agents I use with it.</p>
+<h2>How I build it with Claude Code</h2>
+<p>I built this with the help of Claude Code. Every change it makes now follows the same steps:</p>
+<ol>
+<li><strong>I ask for a change.</strong></li>
+<li><strong>Claude creates a branch</strong> and does the work. Jobs with dbt, Prefect deployments or Python libraries go to an agent made for them.</li>
+<li><strong>Claude reviews the result</strong> and runs the checks.</li>
+<li><strong>Claude opens a pull request</strong> that shows what it ran and says what it did not test.</li>
+<li><strong>GitHub runs its own checks.</strong></li>
+<li><strong>I review it and merge it.</strong></li>
+</ol>
+<p>For example, in <a href="https://github.com/BigFolder/ai-data-stack/pull/12">this pull request</a> an agent checked the five Prefect deployments, and descriptions that were wrong about costs and logins were corrected.</p>
+<p>The access token Claude opens pull requests with cannot merge them, and its merge commands are blocked. <a href="https://github.com/BigFolder/ai-data-stack#claude-code-agents">The README explains the setup</a>, including what it does not protect against.</p>
 <p><a href="https://github.com/BigFolder/ai-data-stack">Github Link to view the code, with more screenshots and results</a></p>
 <ul class="pa0">
 
